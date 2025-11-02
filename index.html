@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Group Portfolio</title>
+  <style>
+    :root{
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --accent: #2563eb; /* blue */
+      --muted: #6b7280;
+      --glass: rgba(255,255,255,0.6);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,var(--bg),#0f0f0f);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+    }
+
+    header{
+      text-align:center;
+      margin-bottom:28px;
+    }
+    .title{
+      margin:0;
+      font-weight:700;
+      font-family: 'Playfair Display', sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    }
+    .subtitle{color:var(--muted); margin-top:6px}
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    /* members grid */
+    .members-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:900px){.members-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:600px){.members-grid{grid-template-columns:1fr}}
+
+    .member-card{
+      background:var(--card);
+      background-color: pink;
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:0 6px 18px rgba(16,24,40,0.06);
+      position:relative;
+      overflow:hidden;
+      transition:transform .28s cubic-bezier(.2,.9,.3,1),box-shadow .28s;
+      min-height:220px;
+    }
+    .member-card:hover{transform:translateY(-8px); box-shadow:0 14px 40px rgba(16,24,40,0.12)}
+
+    .member-top{display:flex;gap:12px;align-items:center}
+    .avatar{
+      width:68px;height:68px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;flex-shrink:0
+    }
+    .member-name{font-weight:700}
+    .member-role{color:var(--muted);font-size:13px;margin-top:4px}
+
+    .member-info{margin-top:12px;color:#111827;font-size:14px;line-height:1.5}
+    .member-info b{display:inline-block;width:68px;color:var(--muted)}
+
+    .socials{margin-top:10px;display:flex;gap:8px}
+    .btn-social{
+      display:inline-flex;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(37,99,235,0.08);color:var(--accent);text-decoration:none;font-weight:600;font-size:13px;transition:transform .18s
+    }
+    .btn-social:active{transform:translateY(2px)}
+
+    /* group picture box */
+    .group-box{margin-top:28px;background:black;padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+    .group-image{
+      background-image:url(''); /* placeholder - you can replace with group photo url */
+      background-color:pink;
+      height:160px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);
+    }
+    .group-image img {
+    transition: transform 0.3s ease;
+    }
+   .group-image img:hover {
+    transform: scale(1.05);
+    }
+
+
+        .group-image {
+      background-color: pink;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 280px; /* adjust height as needed */
+    }
+
+    .group-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .group-image img {
+    opacity: 0;
+    transform: scale(1.05);
+    animation: fadeInPhoto 1.2s ease forwards;
+    }
+
+    @keyframes fadeInPhoto {
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+
+    /* small helper */
+    .section-title{margin:36px 0 12px;font-weight:700}
+
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.5);display:none;align-items:center;justify-content:center;padding:24px}
+    .modal{background:var(--card);padding:18px;border-radius:12px;max-width:520px;width:100%;box-shadow:0 10px 30px rgba(2,6,23,0.2)}
+    .modal h3{margin-top:0}
+    .close{background:transparent;border:0;color:var(--muted);font-weight:700;cursor:pointer}
+
+    /* subtle animated outline for each card */
+    .member-card::after{content:'';position:absolute;inset:auto -40% -40% -40%;background:linear-gradient(60deg, rgba(99,102,241,0.06), rgba(37,99,235,0.04));transform:skewX(-12deg);pointer-events:none}
+
+    footer{margin-top:32px;text-align:center;color:var(--muted);font-size:13px}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 class="title">Welcome to Our Group Portfolio</h1>
+      <div class="subtitle">Hi! We are The Power Pop Girls, not saving Townsville, but definitely slaying this group project! We’re a vibrant team powered by creativity, friendship, and a little bit of chaos. Just like the real Powerpuff Girls, each of us has our own unique personality, but together, we’re unstoppable. Welcome to our team portfolio!</div>
+    </header>
+
+    <div class="section-title">Meet Our Members</div>
+
+    <div class="members-grid" id="membersGrid">
+      <!-- Member cards (6) -->
+
+      <article class="member-card" data-member="antonio" tabindex="0">
+        <div class="member-top">
+          <img class="avatar" src="jasonlang.png" alt="Antonio" style="object-fit:cover;">
+          <div>
+            <div class="member-name">Antonio, Mark Jason A.</div>
+            <div class="member-role">Leader</div>
+          </div>
+        </div>
+        <div class="member-info">
+          <div><b>From:</b>Umingan, Pangasinan</div>
+          <div><b>Hobbies:</b> Basketball, online games</div>
+          <div><b>Age:</b> 19</div>
+          <div><b>Motto:</b>Team work Makes the Dream WORK.</div>
+
+          <div class="socials">
+            <a class="btn-social" href="https://www.facebook.com/markjason.antonio.75" target="_blank">Facebook</a>
+            <a class="btn-social" href="https://www.instagram.com/jssnzxz/" target="_blank" style="color: red">Instagram</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="member-card" data-member="aben" tabindex="0">
+        <div class="member-top">
+          <img class="avatar" src="Aben.jpg" alt="Aben" style="object-fit:cover;">
+          <div>
+            <div class="member-name">Aben, Annaleah D.</div>
+            <div class="member-role">Member</div>
+          </div>
+        </div>
+        <div class="member-info">
+          <div><b>From:</b>Puzzorobio, Pangasinan</div>
+          <div><b>Hobbies:</b> Watching anything</div>
+          <div><b>Age:</b> 19</div>
+          <div class="socials">
+            <a class="btn-social" href="https://www.facebook.com/leah.aben.50" target="_blank">Facebook</a>
+            <a class="btn-social" href="https://www.instagram.com/annaleahaben/" target="_blank"style="color: red">Instagram</a>
+          </div>
+      </article>
+
+      <article class="member-card" data-member="mariano" tabindex="0">
+        <div class="member-top">
+          <img class="avatar" src="cathh.jpg" alt="Mariano" style="object-fit:cover;">
+          <div>
+            <div class="member-name">Mariano, Catherine S.</div>
+            <div class="member-role">Member</div>
+          </div>
+        </div>
+        <div class="member-info">
+          <div><b>From:</b> Cuyapo, Nueva Ecija</div>
+          <div><b>Hobbies:</b> Sleep</div>
+          <div><b>Age:</b>19</div>
+          <div class="socials">
+            <a class="btn-social" href="https://www.facebook.com/catherine.mariano.395" target="_blank">Facebook</a>
+            <a class="btn-social" href="https://www.instagram.com/luvkxth1e/" target="_blank"style="color: red">Instagram</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="member-card" data-member="medios" tabindex="0">
+        <div class="member-top">
+          <img class="avatar" src="laysaa.jpg" alt="Medios" style="object-fit:cover;">
+          <div>
+            <div class="member-name">Medios, Elaiza Mae S.</div>
+            <div class="member-role">Member</div>
+          </div>
+        </div>
+        <div class="member-info">
+          <div><b>From:</b>Balungao, Pangasinan</div>
+          <div><b>Hobbies:</b> Sleep</div>
+          <div><b>Age:</b>19</div>
+          <div class="socials">
+            <a class="btn-social" href="https://www.facebook.com/medios.elaiza.mae" target="_blank">Facebook</a>
+            <a class="btn-social" href="https://www.instagram.com/ntuu_mxe/" target="_blank"style="color: red">Instagram</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="member-card" data-member="ramos" tabindex="0">
+        <div class="member-top">
+          <img class="avatar" src="joann.jpg" alt="Aben" style="object-fit:cover;">
+          <div>
+            <div class="member-name">Ramos, Joan G.</div>
+            <div class="member-role">Member</div>
+          </div>
+        </div>
+        <div class="member-info">
+          <div><b>From:</b>Puzzorobio, Pangasinan</div>
+          <div><b>Hobbies:</b>Watching K-Dramas</div>
+          <div><b>Age:</b> 19</div>
+          <div class="socials">
+            <a class="btn-social" href="https://www.facebook.com/joan.ramos.291300" target="_blank">Facebook</a>
+            <a class="btn-social" href="" target="_blank"style="color: red">Instagram</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="member-card" data-member="salvania" tabindex="0">
+        <div class="member-top">
+          <img class="avatar" src="mikss.jpg" alt="Salvania" style="object-fit:cover;">
+          <div>
+            <div class="member-name">Salvania, Mikaella V.</div>
+            <div class="member-role">Member</div>
+          </div>
+        </div>
+        <div class="member-info">
+          <div><b>From:</b>Santo Tomas, Pangasinan</div>
+          <div><b>Hobbies:</b>Sleep</div>
+          <div><b>Age:</b>19</div>
+          <div class="socials">
+            <a class="btn-social" href="https://www.facebook.com/yksml.i" target="_blank">Facebook</a>
+            <a class="btn-social" href="https://www.instagram.com/mikaellasalvania/" target="_blank"style="color: red">Instagram</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="group-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div style="flex:1">
+          <div class="group-image" id="groupImage">
+            <img src="group Photo.jfif" alt="Our Group Photo" style="width:50%; height:auto; border-radius:10px; object-fit:cover;">
+        </div>
+        </div>
+        <div style="width:100px;text-align:right">
+          <div style="font-weight:700;color: pink;">Group actions</div>
+          <div style="color:Pink;font-size:13px;margin-top:6px">Click the button to open a quick menu of members</div>
+          <div style="margin-top:10px">
+            <a href="#" class="btn-social" id="openGroup" style="display:inline-block; color: hotpink;">Open Group</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Tip: hover over any card for a little animation. Replace the placeholder texts and add your photos/links.
+    </footer>
+  </div>
+
+  <!-- modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" role="document">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>Members</h3>
+        <button class="close" id="closeModal">✕</button>
+      </div>
+      <p style="color:red;">Click a member to jump to their card.</p>
+      <ul id="memberList" style="list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // Simple JS to: open modal, list members, scroll to member card, keyboard accessibility
+    const modal = document.getElementById('modalBackdrop');
+    const openGroup = document.getElementById('openGroup');
+    const closeModal = document.getElementById('closeModal');
+    const memberList = document.getElementById('memberList');
+    const memberCards = Array.from(document.querySelectorAll('.member-card'));
+
+    function openModal(){
+      memberList.innerHTML = '';
+      memberCards.forEach(card=>{
+        const name = card.querySelector('.member-name').textContent.trim();
+        const id = card.dataset.member;
+        const li = document.createElement('li');
+        li.innerHTML = `<button style="width:100%;padding:10px;border-radius:8px;border:1px solid #eee;background:#fff;cursor:pointer;text-align:left" data-id="${id}">${name}</button>`;
+        memberList.appendChild(li);
+      });
+      modal.style.display = 'flex';
+      // focus first button for accessibility
+      setTimeout(()=> modal.querySelector('button[data-id]')?.focus(),50);
+    }
+    function close(){ modal.style.display='none'; }
+    openGroup.addEventListener('click', (e)=>{ e.preventDefault(); openModal(); });
+    closeModal.addEventListener('click', close);
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) close(); });
+
+    memberList.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button[data-id]');
+      if(!btn) return;
+      const id = btn.dataset.id;
+      const target = document.querySelector(`.member-card[data-member="${id}"]`);
+      if(target){
+        target.scrollIntoView({behavior:'smooth',block:'center'});
+        target.classList.add('highlight');
+        setTimeout(()=> target.classList.remove('highlight'),1600);
+      }
+      close();
+    });
+
+    // allow Enter/Space to open card details (for each card we could expand later)
+    memberCards.forEach(card=>{
+      card.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          card.scrollIntoView({behavior:'smooth',block:'center'});
+        }
+      });
+    });
+
+    // small highlight style injected dynamically (so we don't modify CSS block)
+    const style = document.createElement('style');
+    style.textContent = `.member-card.highlight{outline:3px solid rgba(37,99,235,0.16);transform:translateY(-6px) scale(.998)}`;
+    document.head.appendChild(style);
+
+    // If you'd like to replace placeholder info with real photos/links, you can programmatically set attributes
+    // Example: document.querySelector('.member-card[data-member="antonio"] .avatar').style.backgroundImage = 'url(./antonio.jpg)';
+
+  </script>
+</body>
+</html>
